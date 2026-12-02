@@ -784,6 +784,19 @@ func (e *Engine) FreshPrimary() string {
 	return ""
 }
 
+func (e *Engine) FreshActive() (string, []string) {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	now := e.now()
+	var ids []string
+	for _, id := range e.active {
+		if (!e.paused || id == e.primary) && e.fresh(e.nodes[id], now) {
+			ids = append(ids, id)
+		}
+	}
+	return e.primary, ids
+}
+
 func (e *Engine) Attempts() []string {
 	e.mu.Lock()
 	defer e.mu.Unlock()

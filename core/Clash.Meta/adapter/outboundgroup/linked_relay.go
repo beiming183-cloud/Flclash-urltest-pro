@@ -57,11 +57,27 @@ func parseRelaySelection(opt *GroupCommonOption, mapping map[string]C.Proxy) (*r
 	return r, nil
 }
 
-func (r *relaySelection) parents() map[string]bool {
-	names := make(map[string]bool, len(r.sources))
+type relayRole uint8
+
+const (
+	relayUnlinked relayRole = iota
+	relayStandby
+	relayPrimary
+)
+
+func (r *relaySelection) parents() map[string]relayRole {
+	names := make(map[string]relayRole, len(r.sources))
 	for _, s := range r.sources {
-		if p := s.byID[s.engine.FreshPrimary()]; p != nil {
-			names[p.ProxyInfo().DialerProxy] = true
+		primary, ids := s.engine.FreshActive()
+		for _, id := range ids {
+			if p := s.byID[id]; p != nil {
+				relay := p.ProxyInfo().DialerProxy
+				if id == primary {
+					names[relay] = relayPrimary
+				} else if names[relay] == relayUnlinked {
+					names[relay] = relayStandby
+				}
+			}
 		}
 	}
 	return names
@@ -114,11 +130,11 @@ func (r *relaySelection) record(name string, started time.Time, ok bool) {
 	r.results[name] = result
 }
 
-func (r *relaySelection) pick(ps []C.Proxy, parents map[string]bool, now time.Time) C.Proxy {
+func (r *relaySelection) pick(ps []C.Proxy, parents map[string]relayRole, now time.Time) C.Proxy {
 	return r.next(ps, parents, now, nil)
 }
 
-func (r *relaySelection) next(ps []C.Proxy, parents map[string]bool, now time.Time, tried map[string]bool) C.Proxy {
+func (r *relaySelection) next(ps []C.Proxy, parents map[string]relayRole, now time.Time, tried map[string]bool) C.Proxy {
 	r.stateMu.Lock()
 	defer r.stateMu.Unlock()
 	r.resetEpoch()
@@ -131,20 +147,25 @@ func (r *relaySelection) next(ps []C.Proxy, parents map[string]bool, now time.Ti
 			continue
 		}
 		h := r.sample(p, now)
-		tier := 4
+		tier := 6
+		result := r.results[name]
 		switch {
-		case now.Before(r.results[name].failedUntil):
-			tier = 6
-		case parents[name] && h.Delay > 0:
+		case now.Before(result.failedUntil):
+			tier = 8
+		case name == r.lastOK && result.failedUntil.IsZero() && now.Sub(result.started) < 20*time.Second:
 			tier = 0
-		case parents[name] && h.Time.IsZero():
+		case parents[name] == relayPrimary && h.Delay > 0:
 			tier = 1
-		case h.Delay > 0:
+		case parents[name] == relayPrimary:
 			tier = 2
-		case parents[name]:
+		case parents[name] == relayStandby && h.Delay > 0:
 			tier = 3
-		case !h.Time.IsZero():
+		case parents[name] == relayStandby:
+			tier = 4
+		case h.Delay > 0:
 			tier = 5
+		case !h.Time.IsZero():
+			tier = 7
 		}
 		if best == nil || tier < bestTier || (tier == bestTier && (h.Delay < bestDelay || h.Delay == bestDelay && name == r.lastOK)) {
 			best, bestTier, bestDelay = p, tier, h.Delay
@@ -225,7 +246,7 @@ func (r *relaySelection) batch(ps []C.Proxy) []C.Proxy {
 	best := r.pick(ps, parents, now)
 	add(best)
 	for _, p := range ps {
-		if parents[p.Name()] {
+		if parents[p.Name()] == relayPrimary {
 			add(p)
 		}
 	}
