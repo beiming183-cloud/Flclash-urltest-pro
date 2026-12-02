@@ -42,7 +42,7 @@ def verify():
     if '尚未接入' not in (ROOT / 'README.md').read_text(encoding='utf-8'):
         raise AssertionError('handoff status must distinguish runtime from reference implementation')
     workflows = list((ROOT / '.github/workflows').glob('*'))
-    if {p.name for p in workflows} != {'stability-reference.yml', 'publish-stability-test.yml'}:
+    if {p.name for p in workflows} != {'stability-reference.yml', 'publish-stability-test.yml', 'publish-mobile.yml'}:
         raise AssertionError('unexpected workflow in the handoff and test-release branch')
     incident = json.loads((ROOT / 'fixtures/stability-pro/observed-incident.json').read_text())
     if not incident['unknown'] or not incident['excluded']:
