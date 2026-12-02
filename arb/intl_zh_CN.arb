@@ -706,5 +706,14 @@
       }
     }
   },
-  "stabilitySelectionExpired": "健康验证已过期，等待复验"
+  "stabilitySelectionExpired": "健康验证已过期，等待复验",
+  "relayFollow": "跟随 {source}",
+  "@relayFollow": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "relayPinned": "手动"
 }

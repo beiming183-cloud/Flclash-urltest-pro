@@ -168,6 +168,8 @@ _Group _$GroupFromJson(Map<String, dynamic> json) => _Group(
           .toList() ??
       const [],
   now: json['now'] as String?,
+  relaySource: json['relaySource'] as String?,
+  relayPinned: json['relayPinned'] as bool? ?? false,
   hidden: json['hidden'] as bool?,
   testUrl: json['testUrl'] as String?,
   icon: json['icon'] as String? ?? '',
@@ -178,6 +180,8 @@ Map<String, dynamic> _$GroupToJson(_Group instance) => <String, dynamic>{
   'type': _$GroupTypeEnumMap[instance.type]!,
   'all': instance.all,
   'now': instance.now,
+  'relaySource': instance.relaySource,
+  'relayPinned': instance.relayPinned,
   'hidden': instance.hidden,
   'testUrl': instance.testUrl,
   'icon': instance.icon,

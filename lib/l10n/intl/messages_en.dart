@@ -72,40 +72,42 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m21(label) => "${label} must be between 1024 and 49151";
 
-  static String m22(count) => "${count} seconds";
+  static String m22(source) => "Following ${source}";
 
-  static String m23(count) => "${count} items have been selected";
+  static String m23(count) => "${count} seconds";
 
-  static String m24(seconds) => "Checked ${seconds}s ago";
+  static String m24(count) => "${count} items have been selected";
 
-  static String m25(seconds) => "Detailed logging: ${seconds}s remaining";
+  static String m25(seconds) => "Checked ${seconds}s ago";
 
-  static String m26(delay, p95) =>
+  static String m26(seconds) => "Detailed logging: ${seconds}s remaining";
+
+  static String m27(delay, p95) =>
       "First response (incl. setup) ${delay} ms · P95 ${p95} ms";
 
-  static String m27(delay, jitter) =>
+  static String m28(delay, jitter) =>
       "${delay} ms request latency · ${jitter} ms variation";
 
-  static String m28(node) => "Backup added · ${node}";
+  static String m29(node) => "Backup added · ${node}";
 
-  static String m29(node) => "Primary selected · ${node}";
+  static String m30(node) => "Primary selected · ${node}";
 
-  static String m30(node) => "Not selected · ${node}";
+  static String m31(node) => "Not selected · ${node}";
 
-  static String m31(node) => "Candidate removed · ${node}";
+  static String m32(node) => "Candidate removed · ${node}";
 
-  static String m32(previous, node) =>
+  static String m33(previous, node) =>
       "Primary switched · ${previous} → ${node}";
 
-  static String m33(speed, delay) =>
+  static String m34(speed, delay) =>
       "Short download ${speed} Mbps · loaded latency ${delay} ms";
 
-  static String m34(speed) =>
+  static String m35(speed) =>
       "Short download reference ${speed} Mbps · excluded from ranking";
 
-  static String m35(label) => "${label} must be a url";
+  static String m36(label) => "${label} must be a url";
 
-  static String m36(count) =>
+  static String m37(count) =>
       "${Intl.plural(count, one: '1 year ago', other: '${count} years ago')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -773,6 +775,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "rainbowScheme": MessageLookupByLibrary.simpleMessage("Rainbow"),
     "redirPort": MessageLookupByLibrary.simpleMessage("Redir Port"),
     "redo": MessageLookupByLibrary.simpleMessage("redo"),
+    "relayFollow": m22,
+    "relayPinned": MessageLookupByLibrary.simpleMessage("Manual"),
     "remote": MessageLookupByLibrary.simpleMessage("Remote"),
     "remoteBackupDesc": MessageLookupByLibrary.simpleMessage(
       "Backup local data to WebDAV",
@@ -949,7 +953,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "search": MessageLookupByLibrary.simpleMessage("Search"),
     "seconds": MessageLookupByLibrary.simpleMessage("Seconds"),
-    "secondsCount": m22,
+    "secondsCount": m23,
     "selectAll": MessageLookupByLibrary.simpleMessage("Select all"),
     "selectProxies": MessageLookupByLibrary.simpleMessage("Select proxies"),
     "selectProxyProviders": MessageLookupByLibrary.simpleMessage(
@@ -965,7 +969,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please select sub rule",
     ),
     "selected": MessageLookupByLibrary.simpleMessage("Selected"),
-    "selectedCountTitle": m23,
+    "selectedCountTitle": m24,
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "show": MessageLookupByLibrary.simpleMessage("Show"),
     "shrink": MessageLookupByLibrary.simpleMessage("Shrink"),
@@ -986,7 +990,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Split strategy cannot be empty",
     ),
     "ssidsEmpty": MessageLookupByLibrary.simpleMessage("SSIDs is empty"),
-    "stabilityAge": m24,
+    "stabilityAge": m25,
     "stabilityAuthentication": MessageLookupByLibrary.simpleMessage(
       "Residential connection rejected",
     ),
@@ -1006,7 +1010,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "stabilityConnectionLogging": MessageLookupByLibrary.simpleMessage(
       "ChatGPT connections are logged automatically. Export immediately after an error; a readable timeline is included.",
     ),
-    "stabilityDebug": m25,
+    "stabilityDebug": m26,
     "stabilityDelayTimeout": MessageLookupByLibrary.simpleMessage(
       "Chain check timed out",
     ),
@@ -1020,7 +1024,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "stabilityFailureShort": MessageLookupByLibrary.simpleMessage(
       "Check failed",
     ),
-    "stabilityFirstResponse": m26,
+    "stabilityFirstResponse": m27,
     "stabilityFirstResponseUnknown": MessageLookupByLibrary.simpleMessage(
       "First response (incl. setup): awaiting measurement",
     ),
@@ -1041,8 +1045,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Available · gathering stability evidence",
     ),
     "stabilityReady": MessageLookupByLibrary.simpleMessage("Connected"),
-    "stabilityRequestLatency": m27,
-    "stabilitySelectionBackup": m28,
+    "stabilityRequestLatency": m28,
+    "stabilitySelectionBackup": m29,
     "stabilitySelectionBetter": MessageLookupByLibrary.simpleMessage(
       "Better low-latency stability score",
     ),
@@ -1067,13 +1071,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "stabilitySelectionManual": MessageLookupByLibrary.simpleMessage(
       "Manually selected",
     ),
-    "stabilitySelectionPrimary": m29,
-    "stabilitySelectionRejected": m30,
-    "stabilitySelectionRemoved": m31,
+    "stabilitySelectionPrimary": m30,
+    "stabilitySelectionRejected": m31,
+    "stabilitySelectionRemoved": m32,
     "stabilitySelectionReordered": MessageLookupByLibrary.simpleMessage(
       "Candidate pool reordered",
     ),
-    "stabilitySelectionSwitch": m32,
+    "stabilitySelectionSwitch": m33,
     "stabilitySelectionThroughput": MessageLookupByLibrary.simpleMessage(
       "Similar latency, stronger measured download speed",
     ),
@@ -1088,8 +1092,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "stabilityStopped": MessageLookupByLibrary.simpleMessage("VPN stopped"),
     "stabilityStoppedShort": MessageLookupByLibrary.simpleMessage("Stopped"),
-    "stabilityThroughput": m33,
-    "stabilityThroughputReference": m34,
+    "stabilityThroughput": m34,
+    "stabilityThroughputReference": m35,
     "stabilityTitle": MessageLookupByLibrary.simpleMessage(
       "Residential stability",
     ),
@@ -1192,7 +1196,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "urlDesc": MessageLookupByLibrary.simpleMessage(
       "Obtain profile through URL",
     ),
-    "urlTip": m35,
+    "urlTip": m36,
     "useHosts": MessageLookupByLibrary.simpleMessage("Use hosts"),
     "useSystemHosts": MessageLookupByLibrary.simpleMessage("Use system hosts"),
     "userAgent": MessageLookupByLibrary.simpleMessage("User-Agent"),
@@ -1225,7 +1229,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "websiteTestUrl": MessageLookupByLibrary.simpleMessage("HTTPS URL"),
     "websiteTests": MessageLookupByLibrary.simpleMessage("Website tests"),
     "whitelistMode": MessageLookupByLibrary.simpleMessage("Whitelist mode"),
-    "yearsAgo": m36,
+    "yearsAgo": m37,
     "zh_CN": MessageLookupByLibrary.simpleMessage("Simplified Chinese"),
   };
 }

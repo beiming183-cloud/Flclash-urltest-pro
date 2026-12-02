@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"sync/atomic"
 	"time"
 
 	"github.com/metacubex/mihomo/common/callback"
@@ -21,7 +22,7 @@ type URLTestOption struct {
 type URLTest struct {
 	linked *relaySelection
 	*GroupBase
-	selected       string
+	selected       atomic.Pointer[string]
 	testUrl        string
 	expectedStatus string
 	tolerance      uint16
@@ -58,27 +59,56 @@ func (u *URLTest) Set(name string) error {
 	return nil
 }
 
+func (u *URLTest) fixed() string {
+	if p := u.selected.Load(); p != nil {
+		return *p
+	}
+	return ""
+}
+
 func (u *URLTest) ForceSet(name string) {
-	u.selected = name
+	u.selected.Store(&name)
 	u.fastSingle.Reset()
 }
 
 // DialContext implements C.ProxyAdapter
 func (u *URLTest) DialContext(ctx context.Context, metadata *C.Metadata) (c C.Conn, err error) {
 	proxy := u.fast(true)
-	c, err = proxy.DialContext(ctx, metadata)
+	if u.linked != nil {
+		ps := u.GetProxies(false)
+		fixed := u.fixed()
+		if fixed != "" {
+			for _, p := range ps {
+				if p.Name() == fixed {
+					proxy = p
+					break
+				}
+			}
+		}
+		first := proxy
+		c, proxy, err = u.linked.dial(ctx, metadata, proxy, ps, fixed != "")
+		if proxy != first || err != nil {
+			u.fastSingle.Reset()
+		}
+	} else {
+		c, err = proxy.DialContext(ctx, metadata)
+	}
 	if err == nil {
 		c.AppendToChains(u)
-	} else {
+	} else if u.linked == nil {
 		u.onDialFailed(proxy.Type(), err, u.healthCheck)
 	}
 
 	if N.NeedHandshake(c) {
+		started := time.Now()
 		c = callback.NewFirstWriteCallBackConn(c, func(err error) {
 			if err == nil {
 				u.onDialSuccess()
-			} else {
+			} else if u.linked == nil {
 				u.onDialFailed(proxy.Type(), err, u.healthCheck)
+			} else if u.fixed() == "" {
+				u.linked.record(proxy.Name(), started, false)
+				u.fastSingle.Reset()
 			}
 		})
 	}
@@ -113,12 +143,12 @@ func (u *URLTest) healthCheck() {
 func (u *URLTest) fast(touch bool) C.Proxy {
 	elm, _, shared := u.fastSingle.Do(func() (C.Proxy, error) {
 		proxies := u.GetProxies(touch)
-		if u.selected != "" {
+		if selected := u.fixed(); selected != "" {
 			for _, proxy := range proxies {
-				if !proxy.AliveForTestUrl(u.testUrl) {
+				if u.linked == nil && !proxy.AliveForTestUrl(u.testUrl) {
 					continue
 				}
-				if proxy.Name() == u.selected {
+				if proxy.Name() == selected {
 					u.fastNode = proxy
 					return proxy, nil
 				}
@@ -180,17 +210,30 @@ func (u *URLTest) MarshalJSON() ([]byte, error) {
 	for _, proxy := range u.GetProxies(false) {
 		all = append(all, proxy.Name())
 	}
-	return json.Marshal(map[string]any{
+	now := u.Now()
+	state := map[string]any{
 		"type":           u.Type().String(),
-		"now":            u.Now(),
+		"now":            now,
 		"all":            all,
 		"testUrl":        u.testUrl,
 		"expectedStatus": u.expectedStatus,
-		"fixed":          u.selected,
+		"fixed":          u.fixed(),
 		"hidden":         u.Hidden(),
 		"icon":           u.Icon(),
 		"emptyFallback":  u.EmptyFallback().Name(),
-	})
+	}
+	if u.linked != nil {
+		source := ""
+		for _, g := range u.linked.sources {
+			if p := g.byID[g.engine.FreshPrimary()]; p != nil && p.ProxyInfo().DialerProxy == now {
+				source = g.Name()
+				break
+			}
+		}
+		state["relaySource"] = source
+		state["relayPinned"] = u.fixed() != ""
+	}
+	return json.Marshal(state)
 }
 
 func (u *URLTest) Providers() []P.ProxyProvider {

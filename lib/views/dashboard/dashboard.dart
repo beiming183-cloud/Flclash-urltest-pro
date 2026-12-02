@@ -5,6 +5,7 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/core/core.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/providers/providers.dart';
+import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -173,6 +174,7 @@ class _DashboardViewState extends ConsumerState<DashboardView> {
   @override
   Widget build(BuildContext context) {
     final dashboardState = ref.watch(dashboardStateProvider);
+    final airportGroups = ref.watch(groupsProvider).where((g) => g.relaySource != null);
     final spacing = 14.mAp;
     final children = [
       ...dashboardState.dashboardWidgets
@@ -206,6 +208,14 @@ class _DashboardViewState extends ConsumerState<DashboardView> {
                 constraints: const BoxConstraints(maxWidth: _maxGridWidth),
                 child: Column(
                   children: [
+                    if (!isEdit && ref.watch(isStartProvider))
+                      for (final group in airportGroups)
+                        ListTile(
+                          title: Text(group.name),
+                          subtitle: Text(
+                            '${group.relayPinned ? context.appLocalizations.relayPinned : group.relaySource!.isEmpty ? context.appLocalizations.stabilityAutomatic : context.appLocalizations.relayFollow(group.relaySource!)} · ${group.realNow}',
+                          ),
+                        ),
                     LayoutBuilder(
                       builder: (_, constraints) {
                         final columns = min(

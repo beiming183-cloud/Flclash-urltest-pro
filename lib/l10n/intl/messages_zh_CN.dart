@@ -65,35 +65,37 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m21(label) => "${label} 必须在 1024 到 49151 之间";
 
-  static String m22(count) => "${count} 秒";
+  static String m22(source) => "跟随 ${source}";
 
-  static String m23(count) => "已选择 ${count} 项";
+  static String m23(count) => "${count} 秒";
 
-  static String m24(seconds) => "${seconds} 秒前检测";
+  static String m24(count) => "已选择 ${count} 项";
 
-  static String m25(seconds) => "详细记录还剩 ${seconds} 秒";
+  static String m25(seconds) => "${seconds} 秒前检测";
 
-  static String m26(delay, p95) => "首次响应（含建连）${delay} ms · P95 ${p95} ms";
+  static String m26(seconds) => "详细记录还剩 ${seconds} 秒";
 
-  static String m27(delay, jitter) => "请求延迟 ${delay} ms · 波动 ${jitter} ms";
+  static String m27(delay, p95) => "首次响应（含建连）${delay} ms · P95 ${p95} ms";
 
-  static String m28(node) => "补入备用 · ${node}";
+  static String m28(delay, jitter) => "请求延迟 ${delay} ms · 波动 ${jitter} ms";
 
-  static String m29(node) => "选为主用 · ${node}";
+  static String m29(node) => "补入备用 · ${node}";
 
-  static String m30(node) => "暂不入选 · ${node}";
+  static String m30(node) => "选为主用 · ${node}";
 
-  static String m31(node) => "移出候选 · ${node}";
+  static String m31(node) => "暂不入选 · ${node}";
 
-  static String m32(previous, node) => "切换主用 · ${previous} → ${node}";
+  static String m32(node) => "移出候选 · ${node}";
 
-  static String m33(speed, delay) => "小流量实测 ${speed} Mbps · 负载延迟 ${delay} ms";
+  static String m33(previous, node) => "切换主用 · ${previous} → ${node}";
 
-  static String m34(speed) => "短时下载参考 ${speed} Mbps · 不参与排名";
+  static String m34(speed, delay) => "小流量实测 ${speed} Mbps · 负载延迟 ${delay} ms";
 
-  static String m35(label) => "${label}必须为URL";
+  static String m35(speed) => "短时下载参考 ${speed} Mbps · 不参与排名";
 
-  static String m36(count) => "${count} 年前";
+  static String m36(label) => "${label}必须为URL";
+
+  static String m37(count) => "${count} 年前";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -544,6 +546,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "rainbowScheme": MessageLookupByLibrary.simpleMessage("彩虹"),
     "redirPort": MessageLookupByLibrary.simpleMessage("Redir端口"),
     "redo": MessageLookupByLibrary.simpleMessage("重做"),
+    "relayFollow": m22,
+    "relayPinned": MessageLookupByLibrary.simpleMessage("手动"),
     "remote": MessageLookupByLibrary.simpleMessage("远程"),
     "remoteBackupDesc": MessageLookupByLibrary.simpleMessage("备份数据到WebDAV"),
     "remoteDestination": MessageLookupByLibrary.simpleMessage("远程目标"),
@@ -668,7 +672,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "search": MessageLookupByLibrary.simpleMessage("搜索"),
     "seconds": MessageLookupByLibrary.simpleMessage("秒"),
-    "secondsCount": m22,
+    "secondsCount": m23,
     "selectAll": MessageLookupByLibrary.simpleMessage("全选"),
     "selectProxies": MessageLookupByLibrary.simpleMessage("选择代理"),
     "selectProxyProviders": MessageLookupByLibrary.simpleMessage("选择代理集"),
@@ -676,7 +680,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectSplitStrategy": MessageLookupByLibrary.simpleMessage("请选择分流策略"),
     "selectSubRule": MessageLookupByLibrary.simpleMessage("请选择子规则"),
     "selected": MessageLookupByLibrary.simpleMessage("已选择"),
-    "selectedCountTitle": m23,
+    "selectedCountTitle": m24,
     "settings": MessageLookupByLibrary.simpleMessage("设置"),
     "show": MessageLookupByLibrary.simpleMessage("显示"),
     "shrink": MessageLookupByLibrary.simpleMessage("紧凑"),
@@ -693,7 +697,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splitStrategy": MessageLookupByLibrary.simpleMessage("分流策略"),
     "splitStrategyNotEmpty": MessageLookupByLibrary.simpleMessage("分流策略不能为空"),
     "ssidsEmpty": MessageLookupByLibrary.simpleMessage("SSIDs为空"),
-    "stabilityAge": m24,
+    "stabilityAge": m25,
     "stabilityAuthentication": MessageLookupByLibrary.simpleMessage(
       "住宅认证或连接被拒绝",
     ),
@@ -705,13 +709,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "stabilityConnectionLogging": MessageLookupByLibrary.simpleMessage(
       "自动记录 ChatGPT 连接，无需开启调试；出错后立即导出，内含中文时间线。",
     ),
-    "stabilityDebug": m25,
+    "stabilityDebug": m26,
     "stabilityDelayTimeout": MessageLookupByLibrary.simpleMessage("链路检测超时"),
     "stabilityExitShort": MessageLookupByLibrary.simpleMessage("出口异常"),
     "stabilityExitTimeout": MessageLookupByLibrary.simpleMessage("出口验证超时"),
     "stabilityExport": MessageLookupByLibrary.simpleMessage("导出诊断"),
     "stabilityFailureShort": MessageLookupByLibrary.simpleMessage("检测异常"),
-    "stabilityFirstResponse": m26,
+    "stabilityFirstResponse": m27,
     "stabilityFirstResponseUnknown": MessageLookupByLibrary.simpleMessage(
       "首次响应（含建连）：等待测量",
     ),
@@ -728,8 +732,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "已可用 · 正在积累稳定性样本",
     ),
     "stabilityReady": MessageLookupByLibrary.simpleMessage("已连接"),
-    "stabilityRequestLatency": m27,
-    "stabilitySelectionBackup": m28,
+    "stabilityRequestLatency": m28,
+    "stabilitySelectionBackup": m29,
     "stabilitySelectionBetter": MessageLookupByLibrary.simpleMessage(
       "低延迟稳定评分更好",
     ),
@@ -750,13 +754,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "还没有选择记录，连接后等待候选检测。",
     ),
     "stabilitySelectionManual": MessageLookupByLibrary.simpleMessage("手动选择"),
-    "stabilitySelectionPrimary": m29,
-    "stabilitySelectionRejected": m30,
-    "stabilitySelectionRemoved": m31,
+    "stabilitySelectionPrimary": m30,
+    "stabilitySelectionRejected": m31,
+    "stabilitySelectionRemoved": m32,
     "stabilitySelectionReordered": MessageLookupByLibrary.simpleMessage(
       "候选池重新排序",
     ),
-    "stabilitySelectionSwitch": m32,
+    "stabilitySelectionSwitch": m33,
     "stabilitySelectionThroughput": MessageLookupByLibrary.simpleMessage(
       "延迟相近，实测下载更快",
     ),
@@ -771,8 +775,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "stabilityStopped": MessageLookupByLibrary.simpleMessage("VPN 未启动"),
     "stabilityStoppedShort": MessageLookupByLibrary.simpleMessage("未启动"),
-    "stabilityThroughput": m33,
-    "stabilityThroughputReference": m34,
+    "stabilityThroughput": m34,
+    "stabilityThroughputReference": m35,
     "stabilityTitle": MessageLookupByLibrary.simpleMessage("住宅链路稳定模式"),
     "stabilityTlsTimeout": MessageLookupByLibrary.simpleMessage("TLS 握手失败"),
     "stabilityType": MessageLookupByLibrary.simpleMessage("稳定择优"),
@@ -841,7 +845,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload": MessageLookupByLibrary.simpleMessage("上传"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
     "urlDesc": MessageLookupByLibrary.simpleMessage("通过URL获取配置文件"),
-    "urlTip": m35,
+    "urlTip": m36,
     "useHosts": MessageLookupByLibrary.simpleMessage("使用Hosts"),
     "useSystemHosts": MessageLookupByLibrary.simpleMessage("使用系统Hosts"),
     "userAgent": MessageLookupByLibrary.simpleMessage("用户代理"),
@@ -870,7 +874,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "websiteTestUrl": MessageLookupByLibrary.simpleMessage("HTTPS 地址"),
     "websiteTests": MessageLookupByLibrary.simpleMessage("网站测试"),
     "whitelistMode": MessageLookupByLibrary.simpleMessage("白名单模式"),
-    "yearsAgo": m36,
+    "yearsAgo": m37,
     "zh_CN": MessageLookupByLibrary.simpleMessage("中文简体"),
   };
 }

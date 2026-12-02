@@ -5148,6 +5148,21 @@ class AppLocalizations {
       args: [],
     );
   }
+
+  /// `Following {source}`
+  String relayFollow(String source) {
+    return Intl.message(
+      'Following $source',
+      name: 'relayFollow',
+      desc: '',
+      args: [source],
+    );
+  }
+
+  /// `Manual`
+  String get relayPinned {
+    return Intl.message('Manual', name: 'relayPinned', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

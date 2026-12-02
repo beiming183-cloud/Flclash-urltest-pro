@@ -663,5 +663,14 @@
       }
     }
   },
-  "stabilitySelectionExpired": "Проверка состояния устарела; ожидается повторная проверка"
+  "stabilitySelectionExpired": "Проверка состояния устарела; ожидается повторная проверка",
+  "relayFollow": "Через {source}",
+  "@relayFollow": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "relayPinned": "Вручную"
 }

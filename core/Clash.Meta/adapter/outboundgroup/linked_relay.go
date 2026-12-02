@@ -1,6 +1,7 @@
 package outboundgroup
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"sync"
@@ -13,6 +14,10 @@ type relaySelection struct {
 	sources []*Stable
 	url     string
 	cursor  int
+	stateMu sync.Mutex
+	lastOK  string
+	epoch   int64
+	results map[string]relayDialResult
 	mu      sync.Mutex
 }
 
@@ -74,26 +79,131 @@ func (r *relaySelection) sample(p C.Proxy, now time.Time) C.DelayHistory {
 	return h
 }
 
+type relayDialResult struct {
+	started     time.Time
+	failedUntil time.Time
+}
+
+func (r *relaySelection) resetEpoch() {
+	epoch := ordinaryRecoveryStart.Load()
+	if r.epoch != epoch {
+		r.epoch, r.lastOK, r.results = epoch, "", nil
+	}
+}
+
+func (r *relaySelection) record(name string, started time.Time, ok bool) {
+	r.stateMu.Lock()
+	defer r.stateMu.Unlock()
+	r.resetEpoch()
+	previous := r.results[name]
+	if started.UnixNano() < r.epoch || started.Before(previous.started) {
+		return
+	}
+	if ok && started.Equal(previous.started) && !previous.failedUntil.IsZero() {
+		return
+	}
+	if r.results == nil {
+		r.results = make(map[string]relayDialResult)
+	}
+	result := relayDialResult{started: started}
+	if ok {
+		r.lastOK = name
+	} else {
+		result.failedUntil = time.Now().Add(20 * time.Second)
+	}
+	r.results[name] = result
+}
+
 func (r *relaySelection) pick(ps []C.Proxy, parents map[string]bool, now time.Time) C.Proxy {
+	return r.next(ps, parents, now, nil)
+}
+
+func (r *relaySelection) next(ps []C.Proxy, parents map[string]bool, now time.Time, tried map[string]bool) C.Proxy {
+	r.stateMu.Lock()
+	defer r.stateMu.Unlock()
+	r.resetEpoch()
 	var best C.Proxy
-	bestTier := 4
+	bestTier := 7
 	var bestDelay uint16
 	for _, p := range ps {
-		h := r.sample(p, now)
-		tier := 2
-		switch {
-		case !h.Time.IsZero() && h.Delay > 0:
-			tier = 0
-		case !h.Time.IsZero():
-			tier = 3
-		case parents[p.Name()]:
-			tier = 1
+		name := p.Name()
+		if tried[name] {
+			continue
 		}
-		if best == nil || tier < bestTier || (tier == bestTier && (h.Delay < bestDelay || h.Delay == bestDelay && parents[p.Name()] && !parents[best.Name()])) {
+		h := r.sample(p, now)
+		tier := 4
+		switch {
+		case now.Before(r.results[name].failedUntil):
+			tier = 6
+		case parents[name] && h.Delay > 0:
+			tier = 0
+		case parents[name] && h.Time.IsZero():
+			tier = 1
+		case h.Delay > 0:
+			tier = 2
+		case parents[name]:
+			tier = 3
+		case !h.Time.IsZero():
+			tier = 5
+		}
+		if best == nil || tier < bestTier || (tier == bestTier && (h.Delay < bestDelay || h.Delay == bestDelay && name == r.lastOK)) {
 			best, bestTier, bestDelay = p, tier, h.Delay
 		}
 	}
 	return best
+}
+
+func (r *relaySelection) dial(ctx context.Context, metadata *C.Metadata, first C.Proxy, proxies []C.Proxy, fixed bool) (C.Conn, C.Proxy, error) {
+	limit := len(proxies)
+	if limit > 3 {
+		limit = 3
+	}
+	if fixed {
+		limit = 1
+	}
+	tried := make(map[string]bool, limit)
+	proxy := first
+	var err error
+	for attempt := 0; attempt < limit; attempt++ {
+		if ctx.Err() != nil {
+			return nil, proxy, ctx.Err()
+		}
+		if attempt > 0 {
+			proxy = r.next(proxies, r.parents(), time.Now(), tried)
+		}
+		tried[proxy.Name()] = true
+		attemptCtx := ctx
+		cancel := func() {}
+		if attempt+1 < limit {
+			budget := 2500 * time.Millisecond
+			if deadline, ok := ctx.Deadline(); ok {
+				if share := time.Until(deadline) / 2; share < budget {
+					budget = share
+				}
+			}
+			attemptCtx, cancel = context.WithTimeout(ctx, budget)
+		}
+		started := time.Now()
+		var conn C.Conn
+		conn, err = proxy.DialContext(attemptCtx, metadata.Clone())
+		cancel()
+		if ctx.Err() != nil {
+			if conn != nil {
+				conn.Close()
+			}
+			return nil, proxy, ctx.Err()
+		}
+		if !fixed {
+			r.record(proxy.Name(), started, err == nil)
+		}
+		if err == nil {
+			return conn, proxy, nil
+		}
+		if conn != nil {
+			conn.Close()
+		}
+	}
+	return nil, proxy, err
 }
 
 func (r *relaySelection) batch(ps []C.Proxy) []C.Proxy {

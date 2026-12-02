@@ -65,32 +65,34 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m21(label) => "${label} は 1024 から 49151 の間でなければなりません";
 
-  static String m22(count) => "${count} 秒";
+  static String m22(source) => "${source} に追従";
 
-  static String m23(count) => "${count} 項目が選択されています";
+  static String m23(count) => "${count} 秒";
 
-  static String m26(delay, p95) => "初回応答（接続込み）${delay} ms · P95 ${p95} ms";
+  static String m24(count) => "${count} 項目が選択されています";
 
-  static String m27(delay, jitter) => "リクエスト遅延 ${delay} ms · 変動 ${jitter} ms";
+  static String m27(delay, p95) => "初回応答（接続込み）${delay} ms · P95 ${p95} ms";
 
-  static String m28(node) => "予備に追加 · ${node}";
+  static String m28(delay, jitter) => "リクエスト遅延 ${delay} ms · 変動 ${jitter} ms";
 
-  static String m29(node) => "主回線に選択 · ${node}";
+  static String m29(node) => "予備に追加 · ${node}";
 
-  static String m30(node) => "選択せず · ${node}";
+  static String m30(node) => "主回線に選択 · ${node}";
 
-  static String m31(node) => "候補から除外 · ${node}";
+  static String m31(node) => "選択せず · ${node}";
 
-  static String m32(previous, node) => "主回線を切替 · ${previous} → ${node}";
+  static String m32(node) => "候補から除外 · ${node}";
 
-  static String m33(speed, delay) =>
+  static String m33(previous, node) => "主回線を切替 · ${previous} → ${node}";
+
+  static String m34(speed, delay) =>
       "小容量ダウンロード ${speed} Mbps · 負荷時遅延 ${delay} ms";
 
-  static String m34(speed) => "短時間の参考値 ${speed} Mbps · 順位には不使用";
+  static String m35(speed) => "短時間の参考値 ${speed} Mbps · 順位には不使用";
 
-  static String m35(label) => "${label}はURLである必要があります";
+  static String m36(label) => "${label}はURLである必要があります";
 
-  static String m36(count) => "${count}年前";
+  static String m37(count) => "${count}年前";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -617,6 +619,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "rainbowScheme": MessageLookupByLibrary.simpleMessage("レインボー"),
     "redirPort": MessageLookupByLibrary.simpleMessage("Redirポート"),
     "redo": MessageLookupByLibrary.simpleMessage("やり直す"),
+    "relayFollow": m22,
+    "relayPinned": MessageLookupByLibrary.simpleMessage("手動"),
     "remote": MessageLookupByLibrary.simpleMessage("リモート"),
     "remoteBackupDesc": MessageLookupByLibrary.simpleMessage(
       "WebDAVにデータをバックアップ",
@@ -767,7 +771,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "search": MessageLookupByLibrary.simpleMessage("検索"),
     "seconds": MessageLookupByLibrary.simpleMessage("秒"),
-    "secondsCount": m22,
+    "secondsCount": m23,
     "selectAll": MessageLookupByLibrary.simpleMessage("すべて選択"),
     "selectProxies": MessageLookupByLibrary.simpleMessage("プロキシを選択"),
     "selectProxyProviders": MessageLookupByLibrary.simpleMessage(
@@ -779,7 +783,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "selectSubRule": MessageLookupByLibrary.simpleMessage("サブルールを選択してください"),
     "selected": MessageLookupByLibrary.simpleMessage("選択済み"),
-    "selectedCountTitle": m23,
+    "selectedCountTitle": m24,
     "settings": MessageLookupByLibrary.simpleMessage("設定"),
     "show": MessageLookupByLibrary.simpleMessage("表示"),
     "shrink": MessageLookupByLibrary.simpleMessage("縮小"),
@@ -801,7 +805,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "stabilityConnectionLogging": MessageLookupByLibrary.simpleMessage(
       "ChatGPT の接続を自動記録します。エラー後すぐに診断をエクスポートしてください。時系列ログを含みます。",
     ),
-    "stabilityFirstResponse": m26,
+    "stabilityFirstResponse": m27,
     "stabilityFirstResponseUnknown": MessageLookupByLibrary.simpleMessage(
       "初回応答（接続込み）：測定待ち",
     ),
@@ -811,8 +815,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "stabilityProbation": MessageLookupByLibrary.simpleMessage(
       "接続可能 · 安定性のサンプルを収集中",
     ),
-    "stabilityRequestLatency": m27,
-    "stabilitySelectionBackup": m28,
+    "stabilityRequestLatency": m28,
+    "stabilitySelectionBackup": m29,
     "stabilitySelectionBetter": MessageLookupByLibrary.simpleMessage(
       "低遅延と安定性のスコアが改善",
     ),
@@ -833,13 +837,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "選択記録はまだありません。接続して候補の確認を待ってください。",
     ),
     "stabilitySelectionManual": MessageLookupByLibrary.simpleMessage("手動で選択"),
-    "stabilitySelectionPrimary": m29,
-    "stabilitySelectionRejected": m30,
-    "stabilitySelectionRemoved": m31,
+    "stabilitySelectionPrimary": m30,
+    "stabilitySelectionRejected": m31,
+    "stabilitySelectionRemoved": m32,
     "stabilitySelectionReordered": MessageLookupByLibrary.simpleMessage(
       "候補プールを再順位付け",
     ),
-    "stabilitySelectionSwitch": m32,
+    "stabilitySelectionSwitch": m33,
     "stabilitySelectionThroughput": MessageLookupByLibrary.simpleMessage(
       "同程度の遅延で実測ダウンロードが高速",
     ),
@@ -852,8 +856,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "stabilitySelectionVerified": MessageLookupByLibrary.simpleMessage(
       "回線と出口の確認に合格",
     ),
-    "stabilityThroughput": m33,
-    "stabilityThroughputReference": m34,
+    "stabilityThroughput": m34,
+    "stabilityThroughputReference": m35,
     "stackMode": MessageLookupByLibrary.simpleMessage("スタックモード"),
     "standard": MessageLookupByLibrary.simpleMessage("標準"),
     "standardModeDesc": MessageLookupByLibrary.simpleMessage(
@@ -917,7 +921,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload": MessageLookupByLibrary.simpleMessage("アップロード"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
     "urlDesc": MessageLookupByLibrary.simpleMessage("URL経由でプロファイルを取得"),
-    "urlTip": m35,
+    "urlTip": m36,
     "useHosts": MessageLookupByLibrary.simpleMessage("ホストを使用"),
     "useSystemHosts": MessageLookupByLibrary.simpleMessage("システムホストを使用"),
     "userAgent": MessageLookupByLibrary.simpleMessage("ユーザーエージェント"),
@@ -946,7 +950,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "websiteTestUrl": MessageLookupByLibrary.simpleMessage("HTTPS URL"),
     "websiteTests": MessageLookupByLibrary.simpleMessage("ウェブサイトテスト"),
     "whitelistMode": MessageLookupByLibrary.simpleMessage("ホワイトリストモード"),
-    "yearsAgo": m36,
+    "yearsAgo": m37,
     "zh_CN": MessageLookupByLibrary.simpleMessage("簡体字中国語"),
   };
 }

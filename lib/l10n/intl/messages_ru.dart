@@ -71,36 +71,38 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m21(label) => "${label} должен быть числом от 1024 до 49151";
 
-  static String m22(count) => "${count} секунд";
+  static String m22(source) => "Через ${source}";
 
-  static String m23(count) => "Выбрано ${count} элементов";
+  static String m23(count) => "${count} секунд";
 
-  static String m26(delay, p95) =>
+  static String m24(count) => "Выбрано ${count} элементов";
+
+  static String m27(delay, p95) =>
       "Первый ответ (с подключением) ${delay} мс · P95 ${p95} мс";
 
-  static String m27(delay, jitter) =>
+  static String m28(delay, jitter) =>
       "Задержка запроса ${delay} мс · Разброс ${jitter} мс";
 
-  static String m28(node) => "Добавлен резервный · ${node}";
+  static String m29(node) => "Добавлен резервный · ${node}";
 
-  static String m29(node) => "Выбран основной · ${node}";
+  static String m30(node) => "Выбран основной · ${node}";
 
-  static String m30(node) => "Не выбран · ${node}";
+  static String m31(node) => "Не выбран · ${node}";
 
-  static String m31(node) => "Кандидат удалён · ${node}";
+  static String m32(node) => "Кандидат удалён · ${node}";
 
-  static String m32(previous, node) =>
+  static String m33(previous, node) =>
       "Основной изменён · ${previous} → ${node}";
 
-  static String m33(speed, delay) =>
+  static String m34(speed, delay) =>
       "Короткая загрузка ${speed} Мбит/с · задержка под нагрузкой ${delay} мс";
 
-  static String m34(speed) =>
+  static String m35(speed) =>
       "Краткая оценка ${speed} Мбит/с · не влияет на выбор";
 
-  static String m35(label) => "${label} должен быть URL";
+  static String m36(label) => "${label} должен быть URL";
 
-  static String m36(count) =>
+  static String m37(count) =>
       "${Intl.plural(count, one: '${count} год назад', few: '${count} года назад', many: '${count} лет назад', other: '${count} года назад')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -806,6 +808,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "rainbowScheme": MessageLookupByLibrary.simpleMessage("Радужные"),
     "redirPort": MessageLookupByLibrary.simpleMessage("Redir-порт"),
     "redo": MessageLookupByLibrary.simpleMessage("Повторить"),
+    "relayFollow": m22,
+    "relayPinned": MessageLookupByLibrary.simpleMessage("Вручную"),
     "remote": MessageLookupByLibrary.simpleMessage("Удаленный"),
     "remoteBackupDesc": MessageLookupByLibrary.simpleMessage(
       "Резервное копирование локальных данных на WebDAV",
@@ -992,7 +996,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "search": MessageLookupByLibrary.simpleMessage("Поиск"),
     "seconds": MessageLookupByLibrary.simpleMessage("Секунд"),
-    "secondsCount": m22,
+    "secondsCount": m23,
     "selectAll": MessageLookupByLibrary.simpleMessage("Выбрать все"),
     "selectProxies": MessageLookupByLibrary.simpleMessage("Выбрать прокси"),
     "selectProxyProviders": MessageLookupByLibrary.simpleMessage(
@@ -1008,7 +1012,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Пожалуйста, выберите подправило",
     ),
     "selected": MessageLookupByLibrary.simpleMessage("Выбрано"),
-    "selectedCountTitle": m23,
+    "selectedCountTitle": m24,
     "settings": MessageLookupByLibrary.simpleMessage("Настройки"),
     "show": MessageLookupByLibrary.simpleMessage("Показать"),
     "shrink": MessageLookupByLibrary.simpleMessage("Сжать"),
@@ -1036,7 +1040,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "stabilityConnectionLogging": MessageLookupByLibrary.simpleMessage(
       "Подключения ChatGPT записываются автоматически. Экспортируйте диагностику сразу после ошибки; архив содержит хронологию.",
     ),
-    "stabilityFirstResponse": m26,
+    "stabilityFirstResponse": m27,
     "stabilityFirstResponseUnknown": MessageLookupByLibrary.simpleMessage(
       "Первый ответ (с подключением): ожидание измерения",
     ),
@@ -1046,8 +1050,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "stabilityProbation": MessageLookupByLibrary.simpleMessage(
       "Доступен · сбор данных о стабильности",
     ),
-    "stabilityRequestLatency": m27,
-    "stabilitySelectionBackup": m28,
+    "stabilityRequestLatency": m28,
+    "stabilitySelectionBackup": m29,
     "stabilitySelectionBetter": MessageLookupByLibrary.simpleMessage(
       "Лучше оценка низкой задержки и стабильности",
     ),
@@ -1072,13 +1076,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "stabilitySelectionManual": MessageLookupByLibrary.simpleMessage(
       "Выбран вручную",
     ),
-    "stabilitySelectionPrimary": m29,
-    "stabilitySelectionRejected": m30,
-    "stabilitySelectionRemoved": m31,
+    "stabilitySelectionPrimary": m30,
+    "stabilitySelectionRejected": m31,
+    "stabilitySelectionRemoved": m32,
     "stabilitySelectionReordered": MessageLookupByLibrary.simpleMessage(
       "Кандидаты пересортированы",
     ),
-    "stabilitySelectionSwitch": m32,
+    "stabilitySelectionSwitch": m33,
     "stabilitySelectionThroughput": MessageLookupByLibrary.simpleMessage(
       "Схожая задержка, выше измеренная скорость загрузки",
     ),
@@ -1091,8 +1095,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "stabilitySelectionVerified": MessageLookupByLibrary.simpleMessage(
       "Проверка цепочки и выхода пройдена",
     ),
-    "stabilityThroughput": m33,
-    "stabilityThroughputReference": m34,
+    "stabilityThroughput": m34,
+    "stabilityThroughputReference": m35,
     "stackMode": MessageLookupByLibrary.simpleMessage("Режим стека"),
     "standard": MessageLookupByLibrary.simpleMessage("Стандартный"),
     "standardModeDesc": MessageLookupByLibrary.simpleMessage(
@@ -1182,7 +1186,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "urlDesc": MessageLookupByLibrary.simpleMessage(
       "Получить профиль через URL",
     ),
-    "urlTip": m35,
+    "urlTip": m36,
     "useHosts": MessageLookupByLibrary.simpleMessage("Использовать hosts"),
     "useSystemHosts": MessageLookupByLibrary.simpleMessage(
       "Использовать системные hosts",
@@ -1221,7 +1225,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "whitelistMode": MessageLookupByLibrary.simpleMessage(
       "Режим белого списка",
     ),
-    "yearsAgo": m36,
+    "yearsAgo": m37,
     "zh_CN": MessageLookupByLibrary.simpleMessage("Упрощенный китайский"),
   };
 }

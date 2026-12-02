@@ -706,5 +706,14 @@
       }
     }
   },
-  "stabilitySelectionExpired": "Health verification expired; waiting for recheck"
+  "stabilitySelectionExpired": "Health verification expired; waiting for recheck",
+  "relayFollow": "Following {source}",
+  "@relayFollow": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "relayPinned": "Manual"
 }

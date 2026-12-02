@@ -663,5 +663,14 @@
       }
     }
   },
-  "stabilitySelectionExpired": "正常性の確認期限切れ：再確認待ち"
+  "stabilitySelectionExpired": "正常性の確認期限切れ：再確認待ち",
+  "relayFollow": "{source} に追従",
+  "@relayFollow": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "relayPinned": "手動"
 }

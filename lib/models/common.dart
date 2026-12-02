@@ -396,6 +396,8 @@ abstract class Group with _$Group {
     @JsonKey(fromJson: GroupType.parse) required GroupType type,
     @Default([]) List<Proxy> all,
     String? now,
+    String? relaySource,
+    @Default(false) bool relayPinned,
     bool? hidden,
     String? testUrl,
     @Default('') String icon,

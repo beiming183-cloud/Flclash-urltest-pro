@@ -1,5 +1,7 @@
 # FlClash Pro 项目进展
 
+安卓当前进度、开发快照、测试结果和下一步统一记录在 [手机端项目日志与交接](https://github.com/beiming183-cloud/Flclash-urltest-pro/blob/main/docs/stability-pro/PROGRESS.zh-CN.md)。下文保留 10 月的开发记录。
+
 基于 FlClash 0.8.96，保留原版界面与一键测速。更新于 2026-10-17。
 
 ## 2026-10-17：同步电脑端候选池与故障切换修复
