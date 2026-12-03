@@ -81,6 +81,15 @@ android {
     }
 }
 
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    val registrant = file("src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java")
+    doFirst {
+        check(registrant.isFile && registrant.readText().contains("dev.fluttercommunity.plus.device_info.DeviceInfoPlusPlugin")) {
+            "Android startup plugin registration is missing. Run flutter pub get before assembling the APK."
+        }
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)
